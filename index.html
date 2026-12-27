@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charlys Countdown zur Pensionierung</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #123456, #2874a6);
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+    margin: 0;
+}
+
+.container {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 35px 20px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+h1 {
+    font-size: 32px;
+}
+
+.countdown {
+    font-size: 100px;
+    font-weight: bold;
+    color: #ffdd57;
+    margin: 25px 0;
+}
+
+.label {
+    font-size: 26px;
+}
+
+.date {
+    font-size: 22px;
+    margin-top: 25px;
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 18px;
+    font-style: italic;
+}
+
+@media (max-width: 480px) {
+    .countdown {
+        font-size: 75px;
+    }
+    h1 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎉 Charlys Countdown 🎉</h1>
+
+<h2>Bis zu meinem 65. Geburtstag und meiner Pensionierung</h2>
+
+<div class="countdown" id="days">10</div>
+
+<div class="label">Tage verbleiben</div>
+
+<div class="date">
+📅 6. Januar 2027
+</div>
+
+<div class="footer">
+🚕 Ein neuer Lebensabschnitt beginnt!<br><br>
+Die Geschichten gehen weiter.<br>
+Charlytaxi
+</div>
+
+</div>
+
+<script>
+function updateCountdown() {
+    const now = new Date();
+
+    // Ziel: 6. Januar 2027, 00:00 Uhr Schweizer Zeit
+    const target = new Date("2027-01-06T00:00:00+01:00");
+
+    const difference = target - now;
+
+    if (difference <= 0) {
+        document.getElementById("days").textContent = "🎉";
+        document.querySelector(".label").textContent =
+            "Heute beginnt ein neuer Lebensabschnitt!";
+        return;
+    }
+
+    const days = Math.ceil(difference / (1000 * 60 * 60 * 24));
+
+    document.getElementById("days").textContent = days;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 60000);
+</script>
+
+</body>
+</html>
